@@ -2,6 +2,7 @@ package io.github.straida.wallet_support_ai.chat;
 
 import io.github.straida.wallet_support_ai.chat.dto.ChatRequest;
 import io.github.straida.wallet_support_ai.chat.dto.ChatResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,7 +17,7 @@ public class ChatController {
   private final ChatService chatService;
 
   @PostMapping
-  public ChatResponse chat(@RequestBody ChatRequest request) {
+  public ChatResponse chat(@Valid @RequestBody ChatRequest request) {
 
     return new ChatResponse (chatService.chat(request.message(), request.conversationId()));
 
