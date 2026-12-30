@@ -2,6 +2,7 @@ package io.github.straida.wallet_support_ai.chat;
 
 import io.github.straida.wallet_support_ai.chat.dto.ChatRequest;
 import io.github.straida.wallet_support_ai.chat.dto.ChatResponse;
+import io.github.straida.wallet_support_ai.chat.dto.ConsultaClasificada;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,5 +22,11 @@ public class ChatController {
 
     return new ChatResponse (chatService.chat(request.message(), request.conversationId()));
 
+  }
+
+  @PostMapping("/classify")
+  public ConsultaClasificada clasificador (@Valid @RequestBody ChatRequest request){
+
+    return chatService.clasificar(request.message());
   }
 }
