@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: wallet
       POSTGRES_USER: wallet
-      POSTGRES_PASSWORD: "1234"
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
